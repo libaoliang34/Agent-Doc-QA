@@ -1,0 +1,5 @@
+{"id":"q1","doc_id":"gbt-1568-2008","question":"表1中的AQL是多少，同时包装要求有哪些？","expect_refuse":false,"tags":["table","clause"]}
+{"id":"q2","doc_id":"gbt-1568-2008","question":"本标准规定的键的标记方法是什么？请给出依据条款与页码。","expect_refuse":false,"tags":["clause"]}
+{"id":"q3","doc_id":"gbt-1568-2008","question":"键的表面粗糙度要求是多少？","expect_refuse":false,"tags":["numeric"]}
+{"id":"q4","doc_id":"gbt-1568-2008","question":"请问标准中是否规定了‘键的颜色必须为蓝色’？如果没有请拒答并说明。","expect_refuse":true,"tags":["no_answer"]}
+{"id":"q5","doc_id":"gbt-1568-2008","question":"表1中与检验相关的抽样方案（AQL/检验水平）有哪些要点？","expect_refuse":false,"tags":["table"]}

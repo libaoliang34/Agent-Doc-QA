@@ -1,0 +1,53 @@
+app:
+  artifacts_dir: artifacts
+  log_level: INFO
+
+# LLM provider switch
+# - openai_compatible: OpenAI / DeepSeek / vLLM OpenAI server, etc.
+# - azure_openai_aad: Azure OpenAI using DefaultAzureCredential (AAD token)
+llm:
+  provider: ${LLM_PROVIDER}
+  base_url: ${OPENAI_BASE_URL}
+  api_key: ${OPENAI_API_KEY}
+  model: ${OPENAI_MODEL}
+
+azure_openai:
+  endpoint: ${AZURE_OPENAI_ENDPOINT}
+  api_version: ${AZURE_OPENAI_API_VERSION}
+  chat_deployment: ${AZURE_OPENAI_CHAT_DEPLOYMENT}
+  embedding_deployment: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT}
+  scope: ${AZURE_OPENAI_SCOPE}
+
+embedding:
+  provider: openai_compatible
+  model: ${OPENAI_EMBEDDING_MODEL}
+
+ingest:
+  max_pages: 0  # 0 means all pages
+  render_dpi: 200
+  # Parser backend selection (MVP ingest requires MinerU v2 outputs for structured chunking)
+  # - auto: scanned->mineru (non-scanned PDFs are not supported by current ingest pipeline)
+  # - mineru: force MinerU
+  parser_backend: auto
+  mineru:
+    # Option A (recommended): run MinerU in a separate venv and point to that mineru.exe
+    cli_path: mineru
+    # Option B: use a pre-started mineru-api service (avoid local runtime deps in this venv)
+    api_url: ""
+
+    backend: pipeline
+    method: auto
+    lang: ch
+    enable_table: true
+    enable_formula: false
+
+retrieval:
+  top_k: 8
+  fusion_top_k: 30
+  enable_bm25: true
+  require_faiss: true
+
+verification:
+  min_citations: 1
+  numeric_unit_required: true
+  max_retries: 2

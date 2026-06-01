@@ -1,0 +1,14 @@
+name: standard
+language: zh
+
+chunking:
+  # Structure-aware chunking based on MinerU content_list_v2.json
+  structured_section_max_chars: 500
+
+retrieval:
+  table_boost: 1.2
+  clause_first_boost: true
+
+verification:
+  numeric_unit_patterns:
+    - '\d+(\.\d+)?\s*(MPa|HB|HRC|mm|%|AQL|N)'

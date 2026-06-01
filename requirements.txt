@@ -1,0 +1,34 @@
+# Core runtime
+pydantic>=2.7,<3
+PyYAML>=6.0.1
+requests>=2.32.0
+python-dotenv>=1.0.1
+azure-identity>=1.16.0
+
+# CLI / API
+typer>=0.12.3
+rich>=13.9.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+# PDF / image
+pymupdf>=1.24.0
+Pillow>=10.4.0
+
+# RAG framework
+llama-index>=0.11.0
+llama-index-vector-stores-faiss>=0.2.0
+langgraph>=0.2.0
+
+# Retrieval helpers
+llama-index-retrievers-bm25>=0.6.0
+numpy>=1.26.4,<2.0
+
+# OCR + Table extraction (scanned PDFs)
+mineru[all]>=3.2.1
+# MinerU table models require ONNX model IR v10 support; this version works on Windows in our setup.
+onnxruntime==1.18.1
+
+# FAISS vector store (required for MVP; supported on Windows)
+faiss-cpu>=1.8.0

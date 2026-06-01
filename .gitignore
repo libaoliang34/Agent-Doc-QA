@@ -1,0 +1,40 @@
+# Python
+**/__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Virtual env
+.venv/
+.venv_*/
+venv/
+ENV/
+
+# Local env files (do not commit secrets)
+.env
+.env.*
+!.env.example
+
+# Local runtime artifacts (generated outputs)
+artifacts/
+
+# Input data (may be copyrighted / large)
+data/**/*.pdf
+
+# Azurite (Azure Storage emulator local state)
+__azurite_db_*.json
+__azurite_db_*.json*
+__blobstorage__/
+__queuestorage__/
+.azurite/
+
+# OS
+Thumbs.db
+Desktop.ini
